@@ -1,0 +1,16 @@
+{
+  "name": "폴더메모",
+  "short_name": "폴더메모",
+  "description": "메모와 할 일을 폴더로 정리하고, 홈 화면 위젯에서 빠르게 기록하는 Android 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
