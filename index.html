@@ -26,6 +26,181 @@
   <style>
     :root{color-scheme:light;--ink:#20242c;--muted:#596270;--sand:#f5f0e7;--line:#e8e5df;--white:#fff}
     *{box-sizing:border-box}body{margin:0;background:var(--white);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #245fc5;outline-offset:5px;border-radius:3px}.skip{position:absolute;left:20px;top:-80px;background:#fff;padding:10px;z-index:10}.skip:focus{top:10px}.wrap{max-width:1040px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:12px;font-size:21px;font-weight:800;text-decoration:none;white-space:nowrap}.mark{display:block;flex:none;width:38px;height:38px}.navlinks{display:flex;gap:24px;font-size:14px}.navlinks a{padding:8px 0;text-decoration:none}.navlinks a:hover{text-decoration:underline}.hero{padding:88px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.2;letter-spacing:-.06em;margin:0 0 25px}.lead{max-width:34em;font-size:18px;line-height:1.85;color:var(--muted);margin:0}.meta{display:inline-block;margin-top:24px;font-size:13px;color:var(--muted)}.paper{background:var(--sand);padding:35px 28px;border-radius:22px;transform:rotate(2deg)}.paper-inner{background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px}.paper-title{font-weight:800;font-size:19px;margin:0 0 15px}.note-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-top:1px solid #eeece7;font-size:15px}.check{height:17px;width:17px;border:1.5px solid #a09a8d;border-radius:50%;flex:none}.note-caption{margin:17px 0 0;color:#686357;font-size:12px;text-align:center}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:0 0 72px}.feature{border-top:2px solid var(--ink);padding-top:20px}.feature h2{font-size:20px;letter-spacing:-.03em;margin:0 0 10px}.feature p{font-size:15px;color:var(--muted);margin:0}.backup{background:var(--sand);padding:36px 40px;border-radius:16px;margin-bottom:64px}.backup h2{font-size:25px;letter-spacing:-.04em;margin:0 0 12px}.backup p{margin:8px 0;color:#514e47;max-width:64ch}.backup a{display:inline-block;margin-top:12px;font-weight:700}.support{padding-bottom:64px}.support h2{font-size:24px;margin:0 0 12px;letter-spacing:-.03em}.support p{color:var(--muted);margin:8px 0}.contact{font-weight:700;color:var(--ink)}footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.foot{padding-top:24px;padding-bottom:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}@media(max-width:720px){.wrap{padding:0 22px}.nav{min-height:74px;gap:14px}.navlinks{gap:16px;font-size:13px}.brand{font-size:19px;gap:8px}.mark{width:32px;height:32px}.hero{grid-template-columns:1fr;padding:52px 0 50px;gap:36px}.hero h1{font-size:42px}.lead{font-size:16px}.paper{max-width:410px;width:100%;justify-self:center;transform:none;padding:24px}.features{grid-template-columns:1fr;gap:26px;padding-bottom:42px}.backup{padding:26px 23px;margin-bottom:42px}.support{padding-bottom:42px}.foot{padding-top:22px;padding-bottom:26px}}@media(max-width:380px){.wrap{padding:0 18px}.hero h1{font-size:36px}.navlinks{gap:12px}.brand{font-size:18px}.mark{width:28px;height:28px}}
+
+    /* 사용 예시: 실제 앱 화면(1.4.9)을 본뜬 체험 화면. 앱 색은 ui/theme/AppPalette.kt, 위젯 머리 색은 values/colors.xml 의 widget_design_* 값이다. */
+    .demo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding:64px 0 80px;border-top:1px solid var(--line)}
+    .eyebrow{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.04em;color:#245fc5}
+    .demo h2{margin:0 0 14px;font-size:clamp(28px,3.6vw,38px);line-height:1.25;letter-spacing:-.05em}
+    .demo-lead{margin:0;max-width:30em;font-size:16px;line-height:1.8;color:var(--muted)}
+    .demo-steps{display:grid;gap:6px;margin:28px 0 0;padding:0;list-style:none}
+    .demo-step{display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 16px;border:1px solid transparent;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+    .demo-step:hover{background:#faf8f4}
+    .demo-step[aria-pressed="true"]{background:var(--sand);border-color:#e9e2d4}
+    .demo-step:focus-visible{outline:3px solid #245fc5;outline-offset:2px}
+    .demo-step .num{display:grid;place-items:center;flex:none;width:28px;height:28px;margin-top:1px;border:1.5px solid var(--ink);border-radius:50%;font-size:13px;font-weight:800;line-height:1}
+    .demo-step[aria-pressed="true"] .num{background:var(--ink);color:#fff}
+    .demo-step strong{display:block;font-size:17px;line-height:1.5;letter-spacing:-.02em}
+    .demo-step .desc{display:block;margin-top:2px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+    .demo-stage{display:flex;flex-direction:column;align-items:center;gap:16px;width:390px;padding:24px 30px 18px;border-radius:24px;background:var(--sand)}
+    .demo-tip{min-height:4.8em;max-width:330px;margin:0;font-size:14px;line-height:1.6;color:#514e47;text-align:center}
+    .demo-foot{max-width:330px;margin:0;font-size:12.5px;line-height:1.6;color:#686357;text-align:center}
+    .demo-reset{padding:2px 0;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .demo-reset:focus-visible{outline:3px solid #245fc5;outline-offset:3px;border-radius:3px}
+
+    .phone{width:min(330px,100%);padding:8px;border-radius:46px;background:#15181e;box-shadow:inset 0 0 0 1.5px #343a45,0 26px 50px -20px rgba(32,36,44,.5),0 2px 8px rgba(32,36,44,.16)}
+    .screen{--dp:.872px;position:relative;overflow:hidden;aspect-ratio:9/18.5;border-radius:38px;background:#f4f6f8;color:#20242c;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;line-height:1.35;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;container-type:inline-size;isolation:isolate}
+    @supports (width:1cqw){.screen{--dp:calc(100cqw / 360)}}
+    :where(.screen) button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+    :where(.screen) svg{display:block;fill:currentColor}
+    .screen [hidden]{display:none!important}
+    .screen button:focus-visible{outline:2px solid #245fc5;outline-offset:-2px}
+    .ns{display:grid;place-items:center;height:100%;margin:0;padding:24px;font-size:14px;color:#596270;text-align:center}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .sb{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;height:calc(var(--dp)*30);padding:0 calc(var(--dp)*22) 0 calc(var(--dp)*26);font-size:calc(var(--dp)*13);font-weight:600;pointer-events:none}
+    .sbi{display:flex;gap:calc(var(--dp)*4)}
+    .sb svg{width:calc(var(--dp)*14);height:calc(var(--dp)*14)}
+    .screen[data-view="home"] .sb{color:#fff}
+    .v-app{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:calc(var(--dp)*30)}
+    .v-home{position:absolute;inset:0;display:none;background:radial-gradient(120% 60% at 0% 0%,#7f97c4 0%,rgba(127,151,196,0) 58%),radial-gradient(90% 55% at 100% 100%,#24576b 0%,rgba(36,87,107,0) 62%),linear-gradient(165deg,#1c2436 0%,#0e1119 55%,#121b27 100%)}
+    .screen[data-view="home"] .v-app{display:none}
+    .screen[data-view="home"] .v-home{display:block}
+    .abar{flex:none;display:flex;align-items:center;gap:calc(var(--dp)*2);height:calc(var(--dp)*58);padding:0 calc(var(--dp)*8) 0 calc(var(--dp)*16)}
+    .atitle{flex:1;font-size:calc(var(--dp)*24);font-weight:800;letter-spacing:-.03em}
+    .ib{display:grid;place-items:center;flex:none;width:calc(var(--dp)*44);height:calc(var(--dp)*44);border-radius:50%}
+    .ib svg{width:calc(var(--dp)*24);height:calc(var(--dp)*24)}
+    .tbtn{display:flex;align-items:center;gap:calc(var(--dp)*3);height:calc(var(--dp)*40);padding:0 calc(var(--dp)*8);border-radius:calc(var(--dp)*20);color:#245fc5;font-size:calc(var(--dp)*16);font-weight:600}
+    .tbtn svg{width:calc(var(--dp)*20);height:calc(var(--dp)*20)}
+    .scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:calc(var(--dp)*2) calc(var(--dp)*14) calc(var(--dp)*84)}
+    .scroll::-webkit-scrollbar,.wg-b::-webkit-scrollbar{display:none}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--dp)*4);padding:calc(var(--dp)*4);border-radius:calc(var(--dp)*14);background:#fff}
+    .tab{height:calc(var(--dp)*42);border-radius:calc(var(--dp)*10);color:#596270;font-size:calc(var(--dp)*15.5)}
+    .tab[aria-pressed="true"]{background:#e9f0fc;color:#245fc5;font-weight:700}
+    .lhead{display:flex;align-items:center;gap:calc(var(--dp)*12);margin:calc(var(--dp)*16) 0 calc(var(--dp)*12)}
+    .lt{flex:1;min-width:0}
+    .lt .t{font-size:calc(var(--dp)*15.5);font-weight:700}
+    .lt .s{margin-top:calc(var(--dp)*1);font-size:calc(var(--dp)*13);color:#596270}
+    .nf{display:flex;align-items:center;gap:calc(var(--dp)*6);height:calc(var(--dp)*42);padding:0 calc(var(--dp)*14) 0 calc(var(--dp)*11);border:1px solid #dde2e9;border-radius:calc(var(--dp)*12);color:#3d4450;font-size:calc(var(--dp)*15)}
+    .nf svg{width:calc(var(--dp)*18);height:calc(var(--dp)*18)}
+    .empty{margin:0 0 calc(var(--dp)*12);padding:calc(var(--dp)*16);border-radius:calc(var(--dp)*14);background:#fff;text-align:center}
+    .empty .et{font-size:calc(var(--dp)*15.5);font-weight:700}
+    .empty .eb{margin-top:calc(var(--dp)*4);font-size:calc(var(--dp)*13);line-height:1.5;color:#596270}
+    .fd{position:relative;margin-bottom:calc(var(--dp)*11);overflow:hidden;border-radius:calc(var(--dp)*12);background:var(--body)}
+    .fd::before{content:"";position:absolute;inset:0 auto 0 0;z-index:1;width:calc(var(--dp)*3.5);background:var(--accent)}
+    .fh{display:flex;align-items:center;min-height:calc(var(--dp)*52);padding:0 calc(var(--dp)*2) 0 calc(var(--dp)*6);background:var(--cont)}
+    .chev{color:var(--accent)}
+    .chev svg{transition:transform .2s}
+    .fd.closed .chev svg{transform:rotate(-90deg)}
+    .fname{display:block;flex:1;min-width:0;padding:0 calc(var(--dp)*4);overflow:hidden;font-size:calc(var(--dp)*17);font-weight:800;line-height:calc(var(--dp)*44);text-align:left;text-overflow:ellipsis;white-space:nowrap}
+    .fcount{min-width:calc(var(--dp)*22);font-size:calc(var(--dp)*15);color:#596270;text-align:center}
+    .forg{height:calc(var(--dp)*44);padding:0 calc(var(--dp)*10) 0 calc(var(--dp)*14);color:#245fc5;font-size:calc(var(--dp)*15)}
+    .fadd{color:#245fc5}
+    .it{position:relative;display:flex;align-items:flex-start;transition:opacity .3s}
+    .it+.it::before,.wfoot::before{content:"";position:absolute;top:0;left:calc(var(--dp)*52);right:calc(var(--dp)*14);height:1px;background:rgba(32,36,44,.09)}
+    .it .lead{display:grid;place-items:center;flex:none;width:calc(var(--dp)*52);height:calc(var(--dp)*52);color:#596270}
+    .it .lead svg{width:calc(var(--dp)*24);height:calc(var(--dp)*24)}
+    .it .chk{color:#245fc5;border-radius:50%}
+    .chk .on,.it.checking .chk .off{display:none}
+    .it.checking .chk .on{display:block}
+    .it.checking{opacity:.45}
+    .it .body{display:block;flex:1;min-width:0;padding:calc(var(--dp)*14) calc(var(--dp)*4) calc(var(--dp)*14) 0;text-align:left}
+    .tt{display:-webkit-box;overflow:hidden;font-size:calc(var(--dp)*16.5);font-weight:600;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .sub{display:block;margin-top:calc(var(--dp)*2);overflow:hidden;font-size:calc(var(--dp)*14);color:#596270;text-overflow:ellipsis;white-space:nowrap}
+    .pin{flex:none;margin-top:calc(var(--dp)*15);color:#245fc5}
+    .pin svg{width:calc(var(--dp)*20);height:calc(var(--dp)*20)}
+    .it .more{margin-top:calc(var(--dp)*4);color:#596270}
+    .it.flash{animation:dflash 1.8s ease-out}
+    @keyframes dflash{0%,30%{background:#fff1b8}100%{background:rgba(255,241,184,0)}}
+    .fab{position:absolute;right:calc(var(--dp)*16);bottom:calc(var(--dp)*100);z-index:2;display:flex;align-items:center;gap:calc(var(--dp)*8);height:calc(var(--dp)*54);padding:0 calc(var(--dp)*20) 0 calc(var(--dp)*16);border-radius:calc(var(--dp)*12);background:#245fc5;color:#fff;font-size:calc(var(--dp)*17);font-weight:700;box-shadow:0 calc(var(--dp)*4) calc(var(--dp)*10) rgba(20,48,110,.3);transition:transform .2s}
+    .fab svg{width:calc(var(--dp)*24);height:calc(var(--dp)*24)}
+    .screen .fab:focus-visible{outline:2px solid #20242c;outline-offset:2px}
+    .screen.snack-on .fab{transform:translateY(calc(var(--dp)*-60))}
+    .nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:calc(var(--dp)*10) 0 calc(var(--dp)*24);border-top:1px solid #e9ecf0;background:#fff}
+    .nv{display:flex;flex-direction:column;align-items:center;gap:calc(var(--dp)*4);color:#3d4450;font-size:calc(var(--dp)*12.5)}
+    .nv .pill{display:grid;place-items:center;width:calc(var(--dp)*58);height:calc(var(--dp)*30);border-radius:calc(var(--dp)*15);color:#596270}
+    .nv svg{width:calc(var(--dp)*24);height:calc(var(--dp)*24)}
+    .nv.on{color:#245fc5;font-weight:700}
+    .nv.on .pill{background:#e9f0fc;color:#245fc5}
+    .ol{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+    .snack{position:absolute;left:calc(var(--dp)*12);right:calc(var(--dp)*12);bottom:calc(var(--dp)*97);z-index:3;display:flex;align-items:center;gap:calc(var(--dp)*6);min-height:calc(var(--dp)*50);padding:calc(var(--dp)*6) calc(var(--dp)*6) calc(var(--dp)*6) calc(var(--dp)*16);border-radius:calc(var(--dp)*8);background:#2f3239;color:#eef1f6;font-size:calc(var(--dp)*14.5);box-shadow:0 calc(var(--dp)*4) calc(var(--dp)*14) rgba(0,0,0,.25);opacity:0;transform:translateY(calc(var(--dp)*14));visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+    .snack.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+    .snack .msg{flex:1}
+    .snack button{flex:none;height:calc(var(--dp)*40);padding:0 calc(var(--dp)*12);border-radius:calc(var(--dp)*6);color:#a8c7ff;font-weight:700}
+    .wg{position:absolute;left:calc(var(--dp)*14);right:calc(var(--dp)*14);top:calc(var(--dp)*46);bottom:calc(var(--dp)*176);display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--dp)*24);background:#fff;box-shadow:0 calc(var(--dp)*10) calc(var(--dp)*30) rgba(0,0,0,.35)}
+    .wg-h{flex:none;display:flex;align-items:center;gap:calc(var(--dp)*8);height:calc(var(--dp)*42);padding:0 calc(var(--dp)*10) 0 calc(var(--dp)*12);background:#1b1f28;color:#fff}
+    .wg-h img{display:block;width:calc(var(--dp)*24);height:calc(var(--dp)*24)}
+    .wg-h .t{flex:1;font-size:calc(var(--dp)*15.5);font-weight:800}
+    .wg-h .m{font-size:calc(var(--dp)*13.5);color:#c9d1dd}
+    .wg-h .b{display:grid;place-items:center;min-width:calc(var(--dp)*26);height:calc(var(--dp)*26);padding:0 calc(var(--dp)*7);border-radius:calc(var(--dp)*13);background:#343a47;font-size:calc(var(--dp)*14);font-weight:800}
+    .wg-b{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:calc(var(--dp)*10) calc(var(--dp)*10) calc(var(--dp)*2)}
+    .fd.w{margin-bottom:calc(var(--dp)*8);border-radius:calc(var(--dp)*10)}
+    .fd.w .fh{min-height:calc(var(--dp)*46);padding-left:0}
+    .wtog{display:flex;flex:1;align-items:center;min-width:0;height:calc(var(--dp)*46);padding-left:calc(var(--dp)*2);text-align:left}
+    .wtog .chev{width:calc(var(--dp)*40)}
+    .fd.w .fname{font-size:calc(var(--dp)*16);padding-left:0}
+    .fd.w .tt{font-size:calc(var(--dp)*15.5)}
+    .fd.w .sub{font-size:calc(var(--dp)*13)}
+    .fd.w .it .lead{width:calc(var(--dp)*48)}
+    .fd.w .it+.it::before,.fd.w .wfoot::before{left:calc(var(--dp)*48)}
+    .fd.w .pin{margin-right:calc(var(--dp)*12);color:#3d4450}
+    .wfoot{position:relative;display:flex;align-items:center;width:100%;height:calc(var(--dp)*44);padding:0 calc(var(--dp)*12) 0 calc(var(--dp)*48);color:#245fc5;font-size:calc(var(--dp)*14.5)}
+    .wfoot span{flex:1;text-align:left}
+    .wfoot svg{width:calc(var(--dp)*20);height:calc(var(--dp)*20)}
+    .dock{position:absolute;left:calc(var(--dp)*30);right:calc(var(--dp)*30);bottom:calc(var(--dp)*62);display:flex;justify-content:space-between}
+    .dock i{display:grid;place-items:center;width:calc(var(--dp)*56);height:calc(var(--dp)*56);border-radius:50%;background:rgba(255,255,255,.9);color:#4a5262}
+    .dock svg{width:calc(var(--dp)*26);height:calc(var(--dp)*26)}
+    .gbar{position:absolute;left:50%;bottom:calc(var(--dp)*8);z-index:10;width:calc(var(--dp)*104);height:calc(var(--dp)*4);margin-left:calc(var(--dp)*-52);border-radius:9px;background:#20242c;opacity:.8;pointer-events:none}
+    .screen[data-view="home"] .gbar{background:#fff}
+    .scrim{position:absolute;inset:0;z-index:6;background:rgba(18,20,26,.45);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+    .sheet{position:absolute;inset:auto 0 0;z-index:7;padding:calc(var(--dp)*10) calc(var(--dp)*18) calc(var(--dp)*30);border-radius:calc(var(--dp)*22) calc(var(--dp)*22) 0 0;background:#fff;transform:translateY(102%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}
+    .screen.sheet-open .scrim{opacity:1;visibility:visible;transition-delay:0s}
+    .screen.sheet-open .sheet{transform:none;visibility:visible;transition-delay:0s}
+    .sh-h{display:flex;align-items:center;gap:calc(var(--dp)*4);min-height:calc(var(--dp)*44)}
+    .sh-h .t{flex:1;font-size:calc(var(--dp)*18);font-weight:700}
+    .sh-h .ib{margin-right:calc(var(--dp)*-8)}
+    .sh-row{display:flex;gap:calc(var(--dp)*10);margin-top:calc(var(--dp)*8)}
+    .seg{flex:1.2;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1.5px solid #79808b;border-radius:calc(var(--dp)*10)}
+    .seg button{height:calc(var(--dp)*44);font-size:calc(var(--dp)*15.5)}
+    .seg button+button{border-left:1.5px solid #79808b}
+    .seg button[aria-pressed="true"]{background:#e9f0fc;font-weight:700}
+    .fpick{flex:1;min-width:0;position:relative;display:flex;align-items:center;gap:calc(var(--dp)*8);height:calc(var(--dp)*47);padding:0 calc(var(--dp)*8) 0 calc(var(--dp)*14);border:1px solid rgba(32,36,44,.1);border-radius:calc(var(--dp)*10);background:var(--cont)}
+    .fpick .dot{flex:none;width:calc(var(--dp)*14);height:calc(var(--dp)*14);border-radius:50%;background:var(--accent)}
+    .fpick .nm{flex:1;min-width:0;overflow:hidden;font-size:calc(var(--dp)*16);text-overflow:ellipsis;white-space:nowrap}
+    .fpick svg{flex:none;width:calc(var(--dp)*22);height:calc(var(--dp)*22)}
+    .fpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+    .fpick:focus-within{outline:2px solid #245fc5;outline-offset:1px}
+    .ta{display:block;width:100%;height:calc(var(--dp)*112);margin-top:calc(var(--dp)*12);padding:calc(var(--dp)*12) calc(var(--dp)*14);border:1px solid #e1e5eb;border-radius:calc(var(--dp)*12);background:#f8f9fb;color:#20242c;font:inherit;font-size:calc(var(--dp)*16);line-height:1.5;resize:none;-webkit-user-select:text;user-select:text}
+    .ta::placeholder{color:#8a919c}
+    .ta:focus{outline:2px solid #245fc5;outline-offset:-1px;background:#fff}
+    @supports (-webkit-touch-callout:none){.ta{font-size:16px}}
+    .hint{min-height:1.35em;margin:calc(var(--dp)*10) 0 calc(var(--dp)*8);font-size:calc(var(--dp)*13.5);color:#596270}
+    .acts{display:flex;gap:calc(var(--dp)*8)}
+    .btn{height:calc(var(--dp)*48);border-radius:calc(var(--dp)*12);font-size:calc(var(--dp)*16);font-weight:700}
+    .btn.o{flex:1;border:1px solid #c3cad4;color:#245fc5}
+    .btn.f{flex:.65;background:#245fc5;color:#fff}
+    .btn.f.full{flex:1}
+    .menu{position:absolute;z-index:8;min-width:calc(var(--dp)*196);padding:calc(var(--dp)*6) 0;border-radius:calc(var(--dp)*6);background:#fff;box-shadow:0 calc(var(--dp)*6) calc(var(--dp)*22) rgba(16,24,40,.22),0 1px 3px rgba(16,24,40,.12)}
+    .menu button{display:flex;align-items:center;gap:calc(var(--dp)*10);width:100%;min-height:calc(var(--dp)*46);padding:0 calc(var(--dp)*16);font-size:calc(var(--dp)*15);text-align:left}
+    .menu button:hover{background:#f1f4f8}
+    .menu .mh{padding:calc(var(--dp)*8) calc(var(--dp)*16) calc(var(--dp)*4);font-size:calc(var(--dp)*12.5);color:#596270}
+    .mdot{width:calc(var(--dp)*12);height:calc(var(--dp)*12);border-radius:50%}
+    .toast{position:absolute;left:calc(var(--dp)*28);right:calc(var(--dp)*28);bottom:calc(var(--dp)*170);z-index:9;padding:calc(var(--dp)*10) calc(var(--dp)*16);border-radius:calc(var(--dp)*16);background:rgba(40,43,50,.95);color:#fff;font-size:calc(var(--dp)*13.5);line-height:1.5;text-align:center;opacity:0;transform:translateY(calc(var(--dp)*8));transition:opacity .2s,transform .2s;pointer-events:none}
+    .toast.on{opacity:1;transform:none}
+    .pulse{animation:dpulse 1.6s ease-out infinite}
+    .fab.pulse{animation-name:dpulsefab}
+    @keyframes dpulse{0%{box-shadow:0 0 0 0 rgba(36,95,197,.55)}75%,100%{box-shadow:0 0 0 calc(var(--dp)*12) rgba(36,95,197,0)}}
+    @keyframes dpulsefab{0%{box-shadow:0 0 0 0 rgba(36,95,197,.55),0 4px 10px rgba(20,48,110,.3)}75%,100%{box-shadow:0 0 0 calc(var(--dp)*14) rgba(36,95,197,0),0 4px 10px rgba(20,48,110,.3)}}
+    @media (prefers-reduced-motion:reduce){.screen *,.screen *::before{transition:none!important;animation:none!important}.screen .pulse{outline:2px solid #245fc5;outline-offset:2px}}
+
+    .test-steps{margin:16px 0 8px;padding-left:1.4em;color:var(--muted)}
+    .test-steps li{margin:12px 0;padding-left:4px}
+    .test-steps li::marker{font-weight:800;color:var(--ink)}
+    .test-steps strong{color:var(--ink)}
+    .support .test-note{margin:20px 0 12px;padding:16px 20px;border-radius:12px;background:var(--sand);color:#514e47}
+    .test-note strong{color:var(--ink)}
+
+    @media(max-width:860px){.demo{grid-template-columns:1fr;gap:24px;padding:48px 0 56px}.demo-stage{width:auto}}
+    @media(max-width:720px){.demo-steps{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.demo-step{align-items:center;gap:10px;padding:11px 12px;border-color:var(--line)}.demo-step .desc{display:none}.demo-step strong{font-size:15px}.demo-step .num{width:24px;height:24px;font-size:12px}.demo-stage{margin:0 -22px;padding:20px 16px 18px;border-radius:0}.support .test-note{padding:14px 16px}}
+    @media(max-width:380px){.demo-stage{margin:0 -18px;padding:18px 12px 16px}.demo-step{padding:10px}}
   </style>
 </head>
 <body>
@@ -36,7 +211,7 @@
   </div></header>
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="intro-title">
-      <div><h1 id="intro-title">생각은 가볍게 적고,<br>기록은 차곡차곡.</h1><p class="lead">메모와 할 일을 폴더로 정리하세요.<br>홈 화면 위젯에서 바로 적고, 필요한 순간에 다시 꺼내 보는 나만의 기록 공간입니다.</p><span class="meta">Android 12 이상 · <a href="#test">비공개 테스트 참여 방법</a></span></div>
+      <div><h1 id="intro-title">생각은 가볍게 적고,<br>기록은 차곡차곡.</h1><p class="lead">메모와 할 일을 폴더로 정리하세요.<br>홈 화면 위젯에서 바로 적고, 필요한 순간에 다시 꺼내 보는 나만의 기록 공간입니다.</p><span class="meta">Android 12 이상 · 무료 · <a href="#demo">사용 예시 보기</a> · <a href="#test">비공개 테스트 참여 방법</a></span></div>
       <div class="paper" role="img" aria-label="오늘의 기록 예시: 떠오른 아이디어 적기, 이번 주 할 일 정리, 다시 읽고 싶은 문장">
         <div class="paper-inner"><p class="paper-title">오늘의 기록</p><div class="note-row"><span class="check"></span>떠오른 아이디어 적기</div><div class="note-row"><span class="check"></span>이번 주 할 일 정리</div><div class="note-row"><span class="check"></span>다시 읽고 싶은 문장</div></div><p class="note-caption">작은 기록부터, 내 방식대로.</p>
       </div>
@@ -46,19 +221,513 @@
       <article class="feature"><h2>위젯에서 바로 쓰기</h2><p>앱을 찾아 열지 않아도 홈 화면에서 내용을 확인하고, 새 기록을 빠르게 남길 수 있습니다.</p></article>
       <article class="feature"><h2>내 기기에 먼저 저장</h2><p>계정 연결이나 인터넷 없이도 기록을 쓰고 볼 수 있습니다. 다른 사람의 기록과 자동으로 섞이지 않습니다.</p></article>
     </section>
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <div class="demo-copy">
+        <p class="eyebrow">사용 예시</p>
+        <h2 id="demo-title">직접 눌러 보세요.</h2>
+        <p class="demo-lead">실제 앱 화면을 본떠 만든 체험 화면입니다. 단계를 고른 뒤 휴대폰 화면 속 버튼을 눌러 보세요.</p>
+        <ol class="demo-steps">
+          <li><button type="button" class="demo-step" data-step="0" aria-pressed="true" aria-controls="demo-screen"><span class="num" aria-hidden="true">1</span><span><strong>폴더로 모으기</strong><span class="desc">업무·장보기·생활처럼 주제별 폴더에 메모와 할 일을 함께 담아요.</span></span></button></li>
+          <li><button type="button" class="demo-step" data-step="1" aria-pressed="false" aria-controls="demo-screen"><span class="num" aria-hidden="true">2</span><span><strong>새 항목 쓰기</strong><span class="desc">‘새 항목’이나 폴더의 ＋를 눌러 바로 적어요. 첫 줄이 제목이 됩니다.</span></span></button></li>
+          <li><button type="button" class="demo-step" data-step="2" aria-pressed="false" aria-controls="demo-screen"><span class="num" aria-hidden="true">3</span><span><strong>할 일 끝내기</strong><span class="desc">할 일 앞의 동그라미를 누르면 완료한 항목으로 옮겨져요.</span></span></button></li>
+          <li><button type="button" class="demo-step" data-step="3" aria-pressed="false" aria-controls="demo-screen"><span class="num" aria-hidden="true">4</span><span><strong>홈 화면 위젯</strong><span class="desc">앱을 열지 않아도 홈 화면에서 폴더를 펼쳐 보고 바로 적어요.</span></span></button></li>
+        </ol>
+      </div>
+      <div class="demo-stage">
+        <p class="demo-tip" id="demo-tip" aria-live="polite">폴더 왼쪽의 꺾쇠를 눌러 접고 펼쳐 보세요. 위쪽 탭을 누르면 메모·할 일·고정한 기록만 골라 봐요.</p>
+        <div class="phone">
+          <div class="screen" id="demo-screen" data-view="app" role="group" aria-label="폴더메모 체험 화면" aria-describedby="demo-tip">
+            <noscript><p class="ns">체험 화면을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+          </div>
+        </div>
+        <p class="demo-foot">여기서 적은 내용은 저장되거나 어디로 보내지지 않습니다. 글자 크기와 간격은 실제 앱과 조금 다를 수 있습니다. <button type="button" class="demo-reset" id="demo-reset">처음 상태로</button></p>
+      </div>
+    </section>
     <section class="backup" aria-labelledby="backup-title"><h2 id="backup-title">백업도, 내가 고른 계정으로.</h2><p>Google Drive 백업은 선택 기능입니다. 본인의 Google 계정으로 연결하고 권한을 승인하면, 폴더메모 전용 숨은 공간에 기록의 사본을 저장합니다.</p><p>다른 사람이나 다른 기기와 기록을 자동으로 합치는 동기화 기능은 제공하지 않습니다. 복원할 때는 백업 날짜와 내용을 먼저 확인하세요.</p><a href="privacy.html">저장되는 정보와 삭제 방법 보기</a></section>
     <section id="test" class="support" aria-labelledby="test-title">
       <h2 id="test-title">비공개 테스트 참여하기</h2>
-      <p>Google Play 국가가 대한민국인 계정과 Android 12 이상 휴대폰이 필요합니다. 휴대폰의 Play 스토어 오른쪽 위에서 사용할 계정을 확인하세요.</p>
-      <ol>
-        <li><a href="mailto:simh2nc2@gmail.com?subject=폴더메모%20테스터%20등록%20요청">테스터 등록을 요청하세요.</a> Play 스토어에서 확인한 계정 주소를 알려 주세요. 이미 등록 안내를 받았다면 다음 단계로 가세요.</li>
-        <li>등록 안내를 받은 뒤 같은 계정으로 <a href="https://play.google.com/apps/testing/com.simgilhu.foldermemo">Google Play 테스트 참여 페이지</a>를 열고 ‘테스터 되기’를 누르세요.</li>
-        <li>참여 완료가 표시되면 휴대폰에서 <a href="https://play.google.com/store/apps/details?id=com.simgilhu.foldermemo">Play 스토어의 폴더메모</a>를 열어 ‘설치’ 또는 ‘업데이트’를 누르세요.</li>
+      <p>폴더메모는 Google Play 정식 출시 전 비공개 테스트 중입니다. Android 12 이상 휴대폰과, Google Play 국가가 대한민국인 Google 계정이 있으면 참여할 수 있습니다. 아이폰은 참여할 수 없습니다.</p>
+      <ol class="test-steps">
+        <li><strong>Gmail 주소를 보내 주세요.</strong> 휴대폰 Play 스토어 앱 오른쪽 위의 프로필을 누르면 보이는 주소입니다. 폴더메모를 소개받은 카카오톡 대화방에 보내 주시거나, <a href="mailto:simh2nc2@gmail.com?subject=폴더메모%20테스터%20등록%20요청">메일로 보내 주세요</a>.</li>
+        <li><strong>‘등록했어요’ 안내를 받은 뒤 참여 페이지를 여세요.</strong> 주소를 등록해도 Google에서 따로 알림 메일이 가지 않습니다. 안내를 받으면 휴대폰에서 <a href="https://play.google.com/apps/testing/com.simgilhu.foldermemo">테스트 참여 페이지</a>를 열어 주세요.</li>
+        <li><strong>‘테스터 되기’(Become a tester)를 꼭 누르세요.</strong> 페이지가 영어로 보일 수 있습니다. 주소 등록만으로는 참여로 세지 않고, 이 버튼을 직접 눌러야 테스터가 됩니다. ‘You are a tester’가 보이면 성공입니다.</li>
+        <li><strong>Play 스토어에서 설치하세요.</strong> 휴대폰에서 <a href="https://play.google.com/store/apps/details?id=com.simgilhu.foldermemo">Play 스토어의 폴더메모</a>를 열어 ‘설치’를 누르세요. 3단계를 마친 계정에만 열리며, 안 보이면 몇 분 뒤 다시 열어 주세요.</li>
       </ol>
-      <p>‘앱을 사용할 수 없음’이 뜨면 참여 페이지와 Play 스토어 양쪽에서 등록한 계정을 선택했는지 확인하세요. 내부 테스트에 참여 중이라면 내부 테스트에서 나간 뒤 비공개 테스트에 참여하세요.</p>
+      <p class="test-note"><strong>정식 출시 때까지(최소 14일) 참여를 유지해 주세요.</strong> 참여 페이지를 다시 열면 보이는 ‘Leave the program’(테스트에서 나가기)은 누르지 마세요. 나갔다가 다시 들어오면 14일을 처음부터 다시 셉니다. 정식 출시 뒤에도 앱을 지울 필요 없이 그대로 업데이트됩니다.</p>
+      <p>‘App not available’이 뜨면 아직 등록 전이거나 다른 계정으로 연 것입니다. 참여 페이지와 Play 스토어 오른쪽 위 프로필에서 보내 주신 Gmail 계정을 골랐는지 확인하세요. 내부 테스트에 참여 중이라면 내부 테스트에서 나간 뒤 비공개 테스트에 참여하세요.</p>
     </section>
     <section id="support" class="support" aria-labelledby="support-title"><h2 id="support-title">사용 중 궁금한 점이 있나요?</h2><p>설치·업데이트·백업 연결에 관한 문의는 아래 메일로 보내 주세요.<br>앱 버전과 표시된 오류를 알려 주시면 확인에 도움이 됩니다. 비밀번호나 메모 전체 내용은 보내지 않아도 됩니다.</p><p><a class="contact" href="mailto:simh2nc2@gmail.com">simh2nc2@gmail.com</a></p></section>
   </main>
   <footer><div class="wrap foot"><span>폴더메모 · 운영 및 지원: 심길후</span><a href="privacy.html">개인정보 처리 안내</a></div></footer>
+  <script>
+  (() => {
+    'use strict';
+    const screen = document.getElementById('demo-screen');
+    const tipEl = document.getElementById('demo-tip');
+    const resetBtn = document.getElementById('demo-reset');
+    const stepBtns = Array.from(document.querySelectorAll('.demo-step'));
+    if (!screen || !tipEl) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wait = ms => (reduce.matches ? 0 : ms);
+
+    // 아이콘은 앱의 res/drawable/ic_*.xml 경로를 그대로 쓴다. 상태 표시줄·독 아이콘만 이 페이지에서 그렸다.
+    const P = {
+      add: 'M19,13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+      circle: 'M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.42,0 -8,-3.58 -8,-8s3.58,-8 8,-8 8,3.58 8,8 -3.58,8 -8,8z',
+      checkc: 'M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM10,17l-5,-5 1.41,-1.41L10,14.17l7.59,-7.59L19,8l-9,9z',
+      chevr: 'M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z',
+      close: 'M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z',
+      del: 'M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6v12zM19,4h-3.5l-1,-1h-5l-1,1H5v2h14V4z',
+      expand: 'M16.59,8.59L12,13.17 7.41,8.59 6,10l6,6 6,-6z',
+      folder: 'M10,4H4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2h-8l-2,-2z',
+      more: 'M12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM12,16c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z',
+      notes: 'M3,18h12v-2H3v2zM3,6v2h18V6H3zM3,13h18v-2H3v2z',
+      pin: 'M16,9V4h1c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1H7C6.45,2 6,2.45 6,3s0.45,1 1,1h1v5c0,1.66 -1.34,3 -3,3v2h5.97v7l1,1 1,-1v-7H19v-2c-1.66,0 -3,-1.34 -3,-3z',
+      search: 'M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z',
+      settings: 'M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z',
+      wifi: 'M12,21L0.6,7.6C3.7,5 7.7,3.5 12,3.5s8.3,1.5 11.4,4.1L12,21z',
+      batt: 'M9,2h6v2h2c0.55,0 1,0.45 1,1v16c0,0.55 -0.45,1 -1,1H7c-0.55,0 -1,-0.45 -1,-1V5c0,-0.55 0.45,-1 1,-1h2V2z',
+      phone: 'M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z',
+      chat: 'M20,2H4c-1.1,0 -2,0.9 -2,2v18l4,-4h14c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2z',
+      cal: 'M19,4h-1V2h-2v2H8V2H6v2H5c-1.11,0 -1.99,0.9 -1.99,2L3,20c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM19,20H5V9h14v11z'
+    };
+    const ic = (n, c) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"${c ? ` class="${c}"` : ''}><path d="${P[n]}"/></svg>`;
+    const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ol"><path d="M3,10L12,3L21,10L21,21L15,21L15,14L9,14L9,21L3,21Z"/></svg>';
+
+    // 폴더 색: AppPalette.accent / container / folderBody 의 밝은 화면 값
+    const COLORS = {slate: ['#46627B', '#DAE3EB', '#F2F5F8'], blue: ['#175FAF', '#CDE2FF', '#F1F6FF'], teal: ['#0B6E63', '#C5EAE6', '#EDF8F5'], green: ['#4A6C20', '#DBEDBF', '#F3F8E9']};
+    const FOLDERS = [{id: 'inbox', name: '미분류', color: 'slate'}, {id: 'work', name: '업무', color: 'blue'}, {id: 'shop', name: '장보기', color: 'teal'}, {id: 'life', name: '생활', color: 'green'}];
+    const seed = () => [
+      {id: 'e1', folder: 'work', type: 'memo', text: '회의 메모\n금요일 회의 전에 팀장님께 먼저 공유', pinned: true, order: 2},
+      {id: 'e2', folder: 'work', type: 'task', text: '거래처 견적서 회신', pinned: false, order: 1},
+      {id: 'e3', folder: 'shop', type: 'task', text: '우유, 달걀, 두부', pinned: false, order: 1},
+      {id: 'e4', folder: 'life', type: 'task', text: '세탁 세제 리필', pinned: false, order: 1}
+    ];
+    const fresh = () => ({entries: seed(), seq: 1, filter: 'all', appClosed: {inbox: true}, wClosed: {inbox: true}, draft: '', hintDone: {}});
+    let S = fresh();
+    const ui = {step: 0, view: 'app', sheet: null, opener: null, busy: false, flash: null, undo: null, menuKey: null, menuAnchor: null};
+
+    const STEPS = [
+      {view: 'app', tip: '폴더 왼쪽의 꺾쇠를 눌러 접고 펼쳐 보세요. 위쪽 탭을 누르면 메모·할 일·고정한 기록만 골라 봐요.'},
+      {view: 'app', tip: '파란 ‘새 항목’ 버튼이나 폴더의 ＋를 누르고, 내용을 적은 뒤 ‘저장’을 눌러 보세요.'},
+      {view: 'app', tip: '할 일 앞의 동그라미를 눌러 보세요. 실수로 눌렀다면 아래 알림의 ‘되돌리기’로 되살려요.'},
+      {view: 'home', tip: '휴대폰 홈 화면에 놓은 위젯이에요. ＋로 그 폴더에 바로 적고, 동그라미로 할 일을 끝내 보세요.'}
+    ];
+    const NO_TASK = '남은 할 일이 없어요. ‘새 항목’에서 ‘할 일’을 골라 하나 적어 보세요.';
+    const INFO = {
+      search: '앱에서는 검색으로 필요한 기록을 바로 찾아요.',
+      trash: '앱에서는 지운 기록을 휴지통에서 버튼 한 번으로 복원해요.',
+      newfolder: '앱에서는 새 폴더를 언제든 만들 수 있어요. 글을 쓰다가 그 자리에서 만들 수도 있어요.',
+      folder: '앱에서는 폴더를 누르면 이름과 색을 바꿀 수 있어요.',
+      organize: '앱의 ‘정리’에서는 여러 항목을 골라 한 번에 옮기거나 완료하고, 순서도 바꿔요.',
+      navFolder: '체험 화면에서는 홈과 위젯만 볼 수 있어요.',
+      navDone: '앱의 ‘완료’에서는 끝낸 할 일을 모아 보고, 미완료로 되돌릴 수 있어요.',
+      navSet: '앱의 ‘설정’에서 Google Drive 백업, 글자 크기, 밝은·어두운 화면을 고를 수 있어요.'
+    };
+    const HEAD = {all: '나의 폴더', memo: '모아 둔 메모', task: '해야 할 일', pin: '고정한 기록'};
+    const EMPTY_BODY = '아래 ‘새 항목’을 눌러 생각이나 할 일을 적어 보세요. 첫 줄이 제목이 됩니다.';
+    const EMPTY = {all: ['첫 기록을 남겨 보세요', EMPTY_BODY], memo: ['아직 메모가 없어요', EMPTY_BODY], task: ['남은 할 일이 없어요', EMPTY_BODY], pin: ['중요한 기록을 고정해 보세요', '항목 메뉴에서 ‘폴더 맨 위에 고정’을 누르면 이곳에서 모아 볼 수 있어요.']};
+    const HINTS = {base: '저장하지 않고 닫아도 초안으로 남습니다.', saved: '저장했습니다. 다음 내용을 입력하세요.'};
+    const TABS = [['all', '전체'], ['memo', '메모'], ['task', '할 일'], ['pin', '고정']];
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const parts = text => { const lines = text.split('\n').map(l => l.trim()).filter(Boolean); return {title: lines[0] || '', sub: lines.slice(1).join(' ')}; };
+    const find = id => S.entries.find(e => e.id === id);
+    const folderById = id => FOLDERS.find(f => f.id === id) || FOLDERS[0];
+    const shows = (e, f) => f === 'all' || (f === 'memo' ? e.type === 'memo' : f === 'task' ? e.type === 'task' : e.pinned);
+    // 앱과 같은 순서: 고정 먼저, 그다음 나중에 넣은 것이 위(Daos.kt ORDER BY isPinned DESC, sortOrder DESC)
+    const itemsOf = (fid, f) => S.entries.filter(e => !e.state && e.folder === fid && shows(e, f)).sort((a, b) => (b.pinned - a.pinned) || (b.order - a.order));
+    const openTasks = () => S.entries.filter(e => !e.state && e.type === 'task').length;
+    const maxOrder = fid => S.entries.reduce((m, e) => (e.folder === fid ? Math.max(m, e.order) : m), 0);
+    const vars = f => { const c = COLORS[f.color]; return `--accent:${c[0]};--cont:${c[1]};--body:${c[2]}`; };
+
+    screen.innerHTML =
+      `<div class="sb" aria-hidden="true"><span>9:00</span><span class="sbi">${ic('wifi')}${ic('batt')}</span></div>` +
+      '<div class="v-app">' +
+        `<div class="abar"><span class="atitle">폴더메모</span><button type="button" class="ib" data-act="info" data-msg="search" data-key="search" aria-label="검색">${ic('search')}</button><button type="button" class="tbtn" data-act="info" data-msg="trash" data-key="trash">${ic('del')}휴지통</button></div>` +
+        '<div class="scroll" id="d-list"></div>' +
+        `<button type="button" class="fab" data-act="add" data-folder="inbox" data-key="fab">${ic('add')}<span>새 항목</span></button>` +
+        '<div class="snack" role="status"><span class="msg"></span><button type="button" data-act="undo">되돌리기</button></div>' +
+        '<div class="nav" role="group" aria-label="화면 이동">' +
+          `<button type="button" class="nv on" aria-current="page" data-act="top" data-key="nv0"><span class="pill">${HOME}</span>홈</button>` +
+          `<button type="button" class="nv" data-act="info" data-msg="navFolder" data-key="nv1"><span class="pill">${ic('folder')}</span>폴더</button>` +
+          `<button type="button" class="nv" data-act="info" data-msg="navDone" data-key="nv2"><span class="pill">${ic('checkc')}</span>완료</button>` +
+          `<button type="button" class="nv" data-act="info" data-msg="navSet" data-key="nv3"><span class="pill">${ic('settings')}</span>설정</button>` +
+        '</div>' +
+      '</div>' +
+      '<div class="v-home">' +
+        '<div class="wg" role="group" aria-label="홈 화면의 폴더메모 위젯">' +
+          '<div class="wg-h"><img src="assets/icon-192.png" alt="" width="24" height="24"><span class="t">폴더메모</span><span class="m">남은 할 일</span><span class="b" id="d-badge">0</span></div>' +
+          '<div class="wg-b" id="d-wlist"></div>' +
+        '</div>' +
+        `<div class="dock" aria-hidden="true"><i>${ic('phone')}</i><i>${ic('chat')}</i><i>${ic('cal')}</i><i>${ic('settings')}</i></div>` +
+      '</div>' +
+      '<div class="scrim" data-act="close"></div>' +
+      '<div class="sheet" role="dialog" aria-labelledby="d-sheet-title">' +
+        `<div class="sh-h"><span class="t" id="d-sheet-title">새 항목</span><button type="button" class="ib" data-act="close" aria-label="닫기">${ic('close')}</button></div>` +
+        '<div class="sh-row"><div class="seg" role="group" aria-label="종류"><button type="button" data-act="type" data-type="memo" aria-pressed="true">메모</button><button type="button" data-act="type" data-type="task" aria-pressed="false">할 일</button></div>' +
+        `<label class="fpick"><span class="dot"></span><span class="nm"></span>${ic('expand')}<select aria-label="폴더">${FOLDERS.map(f => `<option value="${f.id}">${f.name}</option>`).join('')}</select></label></div>` +
+        '<textarea class="ta" maxlength="500" placeholder="내용을 입력하세요" aria-label="내용"></textarea>' +
+        '<p class="hint" aria-live="polite"></p>' +
+        '<div class="acts"><button type="button" class="btn o" data-act="save-cont">저장 후 계속</button><button type="button" class="btn f" data-act="save">저장</button></div>' +
+      '</div>' +
+      '<div class="menu" role="menu" hidden></div>' +
+      '<div class="toast" role="status"></div>' +
+      '<div class="gbar" aria-hidden="true"></div>' +
+      '<div class="sr" aria-live="polite"></div>';
+
+    const $ = s => screen.querySelector(s);
+    const appView = $('.v-app'), homeView = $('.v-home'), list = $('#d-list'), wlist = $('#d-wlist'), badge = $('#d-badge'), fab = $('.fab');
+    const sheet = $('.sheet'), sheetTitle = $('#d-sheet-title'), closeBtn = $('.sh-h [data-act="close"]'), ta = $('.ta'), hintEl = $('.hint');
+    const contBtn = $('[data-act="save-cont"]'), saveBtn = $('[data-act="save"]'), sel = $('.fpick select'), fpick = $('.fpick'), fname = $('.fpick .nm');
+    const typeBtns = Array.from(screen.querySelectorAll('[data-act="type"]'));
+    const snackEl = $('.snack'), snackMsg = $('.snack .msg'), menu = $('.menu'), toastEl = $('.toast'), srEl = $('.sr');
+
+    function row(e, w) {
+      const {title, sub} = parts(e.text);
+      const k = (w ? 'w' : 'a') + e.id;
+      const lead = e.type === 'task'
+        ? `<button type="button" class="lead chk" data-act="check" data-id="${e.id}" data-key="c${k}" aria-label="할 일 완료: ${esc(title)}">${ic('circle', 'off')}${ic('checkc', 'on')}</button>`
+        : `<span class="lead">${ic('notes')}</span>`;
+      const pin = e.pinned ? `<span class="pin" role="img" aria-label="고정됨">${ic('pin')}</span>` : '';
+      const more = w ? '' : `<button type="button" class="ib more" data-act="menu" data-id="${e.id}" data-key="m${k}" aria-label="${esc(title)} 메뉴" aria-haspopup="menu">${ic('more')}</button>`;
+      return `<div class="it${ui.flash === e.id ? ' flash' : ''}" data-row="${e.id}">${lead}<button type="button" class="body" data-act="open" data-id="${e.id}" data-key="o${k}"><span class="tt">${esc(title)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</button>${pin}${more}</div>`;
+    }
+
+    function renderApp() {
+      const f = S.filter, all = f === 'all';
+      const groups = FOLDERS.map(fd => ({fd, items: itemsOf(fd.id, f)})).filter(g => all || g.items.length);
+      const count = groups.reduce((n, g) => n + g.items.length, 0);
+      let h = `<div class="tabs" role="group" aria-label="보기 고르기">${TABS.map(([k, l]) => `<button type="button" class="tab" data-act="filter" data-f="${k}" data-key="t${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
+      h += `<div class="lhead"><div class="lt"><div class="t">${HEAD[f]}</div><div class="s">${all ? `폴더 ${FOLDERS.length}개 · 기록 ${count}개` : `${count}개`}</div></div>${all ? `<button type="button" class="nf" data-act="info" data-msg="newfolder" data-key="nf">${ic('add')}새 폴더</button>` : ''}</div>`;
+      if (!count) h += `<div class="empty"><div class="et">${EMPTY[f][0]}</div><div class="eb">${EMPTY[f][1]}</div></div>`;
+      for (const {fd, items} of groups) {
+        const closed = !!S.appClosed[fd.id];
+        h += `<div class="fd${closed ? ' closed' : ''}" role="group" aria-label="${fd.name} 폴더" style="${vars(fd)}"><div class="fh">` +
+          `<button type="button" class="ib chev" data-act="toggle" data-folder="${fd.id}" data-key="g${fd.id}" aria-expanded="${!closed}" aria-label="${fd.name} 폴더 펼치기">${ic('expand')}</button>` +
+          `<button type="button" class="fname" data-act="info" data-msg="folder" data-key="n${fd.id}">${fd.name}</button>` +
+          `<span class="fcount">${items.length}</span>` +
+          `<button type="button" class="forg" data-act="info" data-msg="organize" data-key="r${fd.id}">정리</button>` +
+          `<button type="button" class="ib fadd" data-act="add" data-folder="${fd.id}" data-key="p${fd.id}" aria-label="${fd.name} 폴더에 새 항목">${ic('add')}</button></div>`;
+        if (!closed && items.length) h += `<div class="fb">${items.map(e => row(e, false)).join('')}</div>`;
+        h += '</div>';
+      }
+      list.innerHTML = h;
+    }
+
+    function renderWidget() {
+      badge.textContent = openTasks();
+      let h = '';
+      for (const fd of FOLDERS) {
+        const items = itemsOf(fd.id, 'all');
+        const closed = !!S.wClosed[fd.id];
+        h += `<div class="fd w${closed ? ' closed' : ''}" role="group" aria-label="${fd.name} 폴더" style="${vars(fd)}"><div class="fh">` +
+          `<button type="button" class="wtog" data-act="wtoggle" data-folder="${fd.id}" data-key="wg${fd.id}" aria-expanded="${!closed}"><span class="ib chev">${ic('expand')}</span><span class="fname">${fd.name}</span></button>` +
+          `<span class="fcount">${items.length}</span>` +
+          `<button type="button" class="ib fadd" data-act="add" data-folder="${fd.id}" data-from="w" data-key="wp${fd.id}" aria-label="${fd.name} 폴더에 새 항목">${ic('add')}</button></div>`;
+        if (!closed && items.length) h += `<div class="fb">${items.map(e => row(e, true)).join('')}<button type="button" class="wfoot" data-act="info" data-msg="organize" data-key="wf${fd.id}"><span>이 폴더 정리</span>${ic('chevr')}</button></div>`;
+        h += '</div>';
+      }
+      wlist.innerHTML = h;
+    }
+
+    function focusKey(key) {
+      const el = key && screen.querySelector(`[data-key="${key}"]`);
+      if (el) el.focus({preventScroll: true});
+    }
+
+    // 다시 그린 뒤에도 키보드 위치를 지킨다. 누른 단추가 사라졌으면 fallback 으로 보낸다.
+    function renderAll(fallback) {
+      const a = document.activeElement;
+      const had = a && a !== document.body && screen.contains(a) && !sheet.contains(a) && !menu.contains(a);
+      const key = had && a.dataset ? a.dataset.key : null;
+      renderApp();
+      renderWidget();
+      if (had) {
+        const el = (key && screen.querySelector(`[data-key="${key}"]`)) || (fallback && screen.querySelector(`[data-key="${fallback}"]`));
+        if (el && el !== document.activeElement) el.focus({preventScroll: true});
+      }
+      pulse();
+    }
+
+    function pulse() {
+      screen.querySelectorAll('.pulse').forEach(n => n.classList.remove('pulse'));
+      const i = ui.step;
+      if (ui.sheet || S.hintDone[i]) return;
+      const el = [
+        () => $('.v-app [data-act="toggle"][data-folder="shop"]'),
+        () => fab,
+        () => $('.v-app [data-act="check"]'),
+        () => $('.v-home [data-act="add"][data-folder="work"]')
+      ][i]();
+      if (el) el.classList.add('pulse');
+    }
+    const done = i => { S.hintDone[i] = true; };
+
+    function tip() { tipEl.textContent = ui.step === 2 && !openTasks() ? NO_TASK : STEPS[ui.step].tip; }
+
+    function say(msg) { srEl.textContent = ''; setTimeout(() => { srEl.textContent = msg; }, 40); }
+
+    function toast(msg) {
+      if (!msg) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('on');
+      clearTimeout(ui.toastT);
+      ui.toastT = setTimeout(() => toastEl.classList.remove('on'), 2800);
+    }
+
+    function snack(msg, fn) {
+      snackMsg.textContent = msg;
+      ui.undo = fn;
+      snackEl.classList.add('on');
+      screen.classList.add('snack-on');
+      clearTimeout(ui.snackT);
+      ui.snackT = setTimeout(hideSnack, 5000);
+    }
+    function hideSnack() {
+      clearTimeout(ui.snackT);
+      if (snackEl.contains(document.activeElement)) fab.focus({preventScroll: true});
+      snackEl.classList.remove('on');
+      screen.classList.remove('snack-on');
+      ui.undo = null;
+    }
+    function undo() { const fn = ui.undo; hideSnack(); if (fn) fn(); }
+
+    function flash(id) {
+      ui.flash = id;
+      clearTimeout(ui.flashT);
+      ui.flashT = setTimeout(() => { ui.flash = null; }, 1800);
+    }
+    function reveal(id) {
+      const box = ui.view === 'home' ? wlist : list;
+      const r = box.querySelector(`[data-row="${id}"]`);
+      if (!r) return;
+      const a = r.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (a.top < b.top || a.bottom > b.top + b.height * 0.5) {
+        box.scrollTo({top: box.scrollTop + (a.top - b.top) - b.height / 4, behavior: reduce.matches ? 'auto' : 'smooth'});
+      }
+    }
+
+    function setType(t) { typeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === t))); ui.type = t; }
+    function setFolder(fid) { const f = folderById(fid); ui.folder = f.id; sel.value = f.id; fname.textContent = f.name; fpick.style.cssText = vars(f); }
+
+    function openSheet(o) {
+      closeMenu(false);
+      hideSnack();
+      const e = o.id ? find(o.id) : null;
+      ui.sheet = {id: e ? e.id : null, saved: false};
+      ui.opener = o.key || null;
+      sheetTitle.textContent = e ? '항목 보기·수정' : '새 항목';
+      ta.value = e ? e.text : S.draft;
+      setType(e ? e.type : o.type);
+      setFolder(e ? e.folder : o.folder);
+      hintEl.textContent = HINTS.base;
+      contBtn.hidden = !!e;
+      saveBtn.classList.toggle('full', !!e);
+      appView.inert = true;
+      homeView.inert = true;
+      screen.classList.add('sheet-open');
+      pulse();
+      const target = e ? closeBtn : ta;
+      setTimeout(() => { if (ui.sheet) target.focus({preventScroll: true}); }, wait(80));
+    }
+
+    function closeSheet(keepDraft, refocus) {
+      if (!ui.sheet) return;
+      if (keepDraft && !ui.sheet.id) S.draft = ta.value.trim() ? ta.value : '';
+      ui.sheet = null;
+      if (sheet.contains(document.activeElement)) document.activeElement.blur();
+      appView.inert = false;
+      homeView.inert = false;
+      screen.classList.remove('sheet-open');
+      if (refocus) focusKey(ui.opener);
+      ui.opener = null;
+      pulse();
+    }
+
+    function save(cont) {
+      if (!ui.sheet) return;
+      const text = ta.value.replace(/\s+$/, '');
+      if (!text.trim()) { toast('내용을 입력하세요'); ta.focus({preventScroll: true}); return; }
+      let e = ui.sheet.id ? find(ui.sheet.id) : null;
+      if (e) {
+        if (e.folder !== ui.folder) { e.order = maxOrder(ui.folder) + 1; e.folder = ui.folder; }
+        e.text = text;
+        e.type = ui.type;
+      } else {
+        e = {id: `n${S.seq++}`, folder: ui.folder, type: ui.type, text, pinned: false, order: maxOrder(ui.folder) + 1};
+        S.entries.push(e);
+        S.draft = '';
+        done(1);
+      }
+      S.appClosed[e.folder] = false;
+      S.wClosed[e.folder] = false;
+      flash(e.id);
+      if (cont) {
+        ta.value = '';
+        ui.sheet.saved = true;
+        hintEl.textContent = HINTS.saved;
+        renderAll();
+        reveal(e.id);
+        ta.focus({preventScroll: true});
+      } else {
+        renderAll();
+        closeSheet(false, true);
+        reveal(e.id);
+      }
+      tip();
+    }
+
+    function complete(id, btn) {
+      const e = find(id);
+      if (ui.busy || !e || e.state) return;
+      ui.busy = true;
+      const w = ui.view === 'home';
+      const r = btn.closest('.it');
+      if (r) r.classList.add('checking');
+      setTimeout(() => {
+        ui.busy = false;
+        e.state = 'done';
+        done(w ? 3 : 2);
+        renderAll((w ? 'wg' : 'g') + e.folder);
+        if (w) say('완료한 항목으로 옮겼습니다');
+        else snack('완료한 항목으로 옮겼습니다', () => { e.state = null; flash(e.id); renderAll(); tip(); });
+        tip();
+      }, wait(320));
+    }
+
+    const item = (a, id, label, extra) => `<button type="button" role="menuitem" data-act="${a}" data-id="${id}"${extra || ''}>${label}</button>`;
+    function showMenu() {
+      menu.hidden = false;
+      const s = screen.getBoundingClientRect(), b = ui.menuAnchor.getBoundingClientRect();
+      const h = menu.offsetHeight;
+      let top = b.bottom - s.top - 6;
+      if (top + h > s.height - 12) top = Math.max(12, b.top - s.top - h + 6);
+      menu.style.top = `${top}px`;
+      menu.style.right = `${Math.max(8, s.right - b.right + 6)}px`;
+      const first = menu.querySelector('button');
+      if (first) first.focus({preventScroll: true});
+    }
+    function openMenu(id, btn) {
+      const e = find(id);
+      if (!e) return;
+      ui.menuKey = btn.dataset.key;
+      ui.menuAnchor = btn;
+      menu.setAttribute('aria-label', `${parts(e.text).title} 메뉴`);
+      menu.innerHTML = item('pin', id, e.pinned ? '상단 고정 해제' : '폴더 맨 위에 고정') + item('movepick', id, '다른 폴더로 이동') + item('trash', id, '휴지통으로 이동');
+      showMenu();
+    }
+    function closeMenu(refocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      if (refocus) focusKey(ui.menuKey);
+    }
+    function movePick(id) {
+      const e = find(id);
+      if (!e) return;
+      menu.innerHTML = '<div class="mh">어느 폴더로 옮길까요?</div>' + FOLDERS.filter(f => f.id !== e.folder).map(f => item('move', id, `<span class="mdot" style="background:${COLORS[f.color][0]}"></span>${f.name}`, ` data-folder="${f.id}"`)).join('');
+      showMenu();
+    }
+    function moveTo(id, fid) {
+      const e = find(id);
+      if (!e) return;
+      e.order = maxOrder(fid) + 1;
+      e.folder = fid;
+      S.appClosed[fid] = false;
+      closeMenu(false);
+      flash(id);
+      renderAll();
+      reveal(id);
+      focusKey(`ma${id}`);
+      say(`${folderById(fid).name} 폴더로 옮겼습니다`);
+    }
+    function pinToggle(id) {
+      const e = find(id);
+      if (!e) return;
+      e.pinned = !e.pinned;
+      closeMenu(false);
+      renderAll();
+      focusKey(`ma${id}`);
+    }
+    function trash(id) {
+      const e = find(id);
+      if (!e) return;
+      e.state = 'trash';
+      closeMenu(false);
+      renderAll();
+      focusKey(`g${e.folder}`);
+      snack('휴지통으로 옮겼습니다', () => { e.state = null; flash(e.id); renderAll(); tip(); });
+      tip();
+    }
+
+    function act(t) {
+      const d = t.dataset;
+      const w = ui.view === 'home';
+      switch (d.act) {
+        case 'filter': S.filter = d.f; done(0); renderAll(); list.scrollTop = 0; break;
+        case 'toggle': S.appClosed[d.folder] = !S.appClosed[d.folder]; done(0); renderAll(); break;
+        case 'wtoggle': S.wClosed[d.folder] = !S.wClosed[d.folder]; done(3); renderAll(); break;
+        case 'add':
+          if (w) done(3);
+          // 앱과 같다: 고정 보기에서 새로 쓰면 전체 보기로 돌아가고, 메모·할 일 보기면 그 종류로 시작한다.
+          if (S.filter === 'pin') { S.filter = 'all'; renderAll(); }
+          openSheet({folder: d.folder, type: S.filter === 'task' ? 'task' : 'memo', key: d.key});
+          break;
+        case 'open': if (w) done(3); openSheet({id: d.id, key: d.key}); break;
+        case 'check': complete(d.id, t); break;
+        case 'menu': openMenu(d.id, t); break;
+        case 'pin': pinToggle(d.id); break;
+        case 'movepick': movePick(d.id); break;
+        case 'move': moveTo(d.id, d.folder); break;
+        case 'trash': trash(d.id); break;
+        case 'type': setType(d.type); break;
+        case 'close': closeSheet(true, true); break;
+        case 'save': save(false); break;
+        case 'save-cont': save(true); break;
+        case 'undo': undo(); break;
+        case 'info': toast(INFO[d.msg]); break;
+        case 'top': list.scrollTo({top: 0, behavior: reduce.matches ? 'auto' : 'smooth'}); break;
+      }
+    }
+
+    screen.addEventListener('click', ev => {
+      if (!menu.hidden && !menu.contains(ev.target)) { closeMenu(false); return; }
+      const t = ev.target.closest('[data-act]');
+      if (t && screen.contains(t)) act(t);
+    });
+    screen.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape') return;
+      if (!menu.hidden) { closeMenu(true); ev.preventDefault(); }
+      else if (ui.sheet) { closeSheet(true, true); ev.preventDefault(); }
+    });
+    sel.addEventListener('change', () => setFolder(sel.value));
+    ta.addEventListener('input', () => {
+      if (ui.sheet && ui.sheet.saved) hintEl.textContent = ta.value ? HINTS.base : HINTS.saved;
+    });
+
+    function setStep(i) {
+      ui.step = i;
+      stepBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      closeMenu(false);
+      closeSheet(true, false);
+      hideSnack();
+      if (i === 2) {
+        if (S.filter === 'memo' || S.filter === 'pin') S.filter = 'all';
+        const t = S.entries.find(e => !e.state && e.type === 'task');
+        if (t) S.appClosed[t.folder] = false;
+      }
+      ui.view = STEPS[i].view;
+      screen.dataset.view = ui.view;
+      renderAll();
+      tip();
+      list.scrollTop = 0;
+      wlist.scrollTop = 0;
+    }
+    stepBtns.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+    if (resetBtn) resetBtn.addEventListener('click', () => { closeMenu(false); closeSheet(false, false); hideSnack(); S = fresh(); setStep(ui.step); });
+
+    setStep(0);
+  })();
+  </script>
 </body>
 </html>
