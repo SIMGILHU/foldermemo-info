@@ -198,9 +198,72 @@
     .support .test-note{margin:20px 0 12px;padding:16px 20px;border-radius:12px;background:var(--sand);color:#514e47}
     .test-note strong{color:var(--ink)}
 
-    @media(max-width:860px){.demo{grid-template-columns:1fr;gap:24px;padding:48px 0 56px}.demo-stage{width:auto}}
-    @media(max-width:720px){.demo-steps{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.demo-step{align-items:center;gap:10px;padding:11px 12px;border-color:var(--line)}.demo-step .desc{display:none}.demo-step strong{font-size:15px}.demo-step .num{width:24px;height:24px;font-size:12px}.demo-stage{margin:0 -22px;padding:20px 16px 18px;border-radius:0}.support .test-note{padding:14px 16px}}
-    @media(max-width:380px){.demo-stage{margin:0 -18px;padding:18px 12px 16px}.demo-step{padding:10px}}
+    /* 위젯 예시: 정지 화면 4장. 체험 화면의 부품(.screen·.wg·.fd.w·.it)을 그대로 쓰고 누를 것은 넣지 않는다.
+       좁은 위젯은 widget_row_*_compact.xml(180dp 미만), 어두운 색은 AppPalette·WidgetHeader 의 dark 값이다. */
+    .wgal{padding:56px 0 64px;border-top:1px solid var(--line)}
+    .wgal h2{margin:0 0 12px;font-size:clamp(26px,3.2vw,34px);line-height:1.3;letter-spacing:-.05em}
+    .wgal-lead{margin:0;max-width:38em;font-size:16px;line-height:1.8;color:var(--muted)}
+    .wgal-strip{margin:28px 0 0;padding:4px 2px 18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cfc8bb transparent}
+    .wgal-strip:focus-visible{outline:3px solid #245fc5;outline-offset:2px;border-radius:6px}
+    .wgal-list{display:flex;gap:22px;width:max-content;margin:0;padding:0;list-style:none}
+    .wcard{flex:none;width:288px;scroll-snap-align:start}
+    .wcard figure{margin:0}
+    .wcard figcaption{margin-top:16px;padding-right:4px}
+    .wcard figcaption strong{display:block;font-size:16.5px;line-height:1.5;letter-spacing:-.02em}
+    .wcard figcaption span{display:block;margin-top:4px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+    .wgal-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
+    .wgal-note{margin:0;font-size:13px;line-height:1.6;color:#686357}
+    .wgal-nav{display:flex;flex:none;gap:8px}
+    .wgal-nav[hidden]{display:none}
+    .wgal-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #d9d3c8;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+    .wgal-btn svg{display:block;width:24px;height:24px;fill:currentColor}
+    .wgal-btn:hover:not([aria-disabled="true"]){background:#faf8f4}
+    .wgal-btn[aria-disabled="true"]{opacity:.35;cursor:default}
+    .wgal-btn:focus-visible{outline:3px solid #245fc5;outline-offset:2px}
+    .shot .wg-b{overflow:hidden}
+    .screen.shot{--dp:.8px;aspect-ratio:9/16;border-radius:22px;box-shadow:0 0 0 1px rgba(32,36,44,.07),0 18px 34px -20px rgba(32,36,44,.55)}
+    @supports (width:1cqw){.screen.shot{--dp:calc(100cqw / 360)}}
+    .shot .dock{bottom:calc(var(--dp)*30)}
+    .screen.shot.lt .sb{color:#20242c}
+    .screen.shot.lt .gbar{background:#20242c;opacity:.55}
+    .shot.lt .wg{box-shadow:0 calc(var(--dp)*8) calc(var(--dp)*26) rgba(32,36,44,.24)}
+    .shot.wp-sea .v-home{background:radial-gradient(90% 55% at 100% 0%,#bfe0d9 0%,rgba(191,224,217,0) 70%),linear-gradient(170deg,#dbe9e4 0%,#efe6d6 60%,#e2d3bd 100%)}
+    .shot.wp-sky .v-home{background:radial-gradient(90% 50% at 0% 0%,#c3d4f1 0%,rgba(195,212,241,0) 70%),linear-gradient(175deg,#e3eaf6 0%,#f1ede6 70%,#e5dcd0 100%)}
+    .shot.wp-dusk .v-home{background:radial-gradient(100% 55% at 100% 0%,#e6cfe6 0%,rgba(230,207,230,0) 70%),linear-gradient(165deg,#efe2ee 0%,#f6e9dc 60%,#efdcc7 100%)}
+    .shot.wp-night .v-home{background:radial-gradient(110% 55% at 100% 0%,#3a3466 0%,rgba(58,52,102,0) 62%),radial-gradient(90% 50% at 0% 100%,#1d4256 0%,rgba(29,66,86,0) 65%),linear-gradient(170deg,#161a26 0%,#0b0d14 100%)}
+    .shot.wp-night .dock i{background:#2b303b;color:#c9d1dd}
+    .wend{position:relative;display:flex;align-items:center;justify-content:space-between;height:calc(var(--dp)*48);padding:0 calc(var(--dp)*10) 0 calc(var(--dp)*14);font-size:calc(var(--dp)*13.5);color:#596270}
+    .wend svg{width:calc(var(--dp)*18);height:calc(var(--dp)*18)}
+    .wg.cmp{right:auto;width:calc(var(--dp)*164)}
+    .wg.cmp .wg-h{height:calc(var(--dp)*38);padding:0 calc(var(--dp)*12)}
+    .wg.cmp .wg-b{padding:calc(var(--dp)*6) calc(var(--dp)*6) 0}
+    .wg.cmp .wtog{padding-left:calc(var(--dp)*4)}
+    .wg.cmp .wtog .chev{width:calc(var(--dp)*24)}
+    .wg.cmp .fd.w .fname{padding-left:calc(var(--dp)*2)}
+    .wg.cmp .fd.w .it .lead{width:calc(var(--dp)*44);height:calc(var(--dp)*46)}
+    .wg.cmp .it .body{padding:calc(var(--dp)*12) calc(var(--dp)*6) calc(var(--dp)*12) 0}
+    .wg.cmp .fd.w .it+.it::before,.wg.cmp .fd.w .wfoot::before{left:calc(var(--dp)*44);right:calc(var(--dp)*8)}
+    .wg.cmp .wfoot{padding:0 calc(var(--dp)*8) 0 calc(var(--dp)*14)}
+    .wg.dk{background:#1b1d21;color:#f1f3f7}
+    .wg.dk .wg-h{background:#3a4356;color:#f1f3f7}
+    .wg.dk .wg-h .b{background:#4e5870;color:#fff}
+    .wg.dk .it .lead,.wg.dk .sub,.wg.dk .fcount,.wg.dk .fd.w .pin,.wg.dk .wend{color:#b4becc}
+    .wg.dk .it .chk,.wg.dk .fadd,.wg.dk .wfoot{color:#a8c7ff}
+    .wg.dk .it+.it::before,.wg.dk .wfoot::before{background:#353b46}
+    .apps{position:absolute;top:calc(var(--dp)*60);left:calc(var(--dp)*192);right:calc(var(--dp)*10);display:grid;grid-template-columns:1fr 1fr;row-gap:calc(var(--dp)*20)}
+    .app{display:flex;flex-direction:column;align-items:center;gap:calc(var(--dp)*6);font-size:calc(var(--dp)*12.5);color:#20242c}
+    .app i{display:grid;place-items:center;width:calc(var(--dp)*52);height:calc(var(--dp)*52);border-radius:50%;background:rgba(255,255,255,.92);color:#4a5262}
+    .app svg{width:calc(var(--dp)*26);height:calc(var(--dp)*26)}
+    .shot .seg span{display:grid;place-items:center;height:calc(var(--dp)*44);font-size:calc(var(--dp)*15.5)}
+    .shot .seg span+span{border-left:1.5px solid #79808b}
+    .shot .seg .on{background:#e9f0fc;font-weight:700}
+    .shot .btn{display:grid;place-items:center}
+    .shot .ta{background:#fff;outline:2px solid #245fc5;outline-offset:-1px}
+    .caret{display:inline-block;width:calc(var(--dp)*1.6);height:1.2em;margin-left:1px;vertical-align:text-bottom;background:#245fc5}
+
+    @media(max-width:860px){.demo{grid-template-columns:1fr;gap:24px;padding:48px 0 56px}.demo-stage{width:auto}.wgal{padding:44px 0 52px}}
+    @media(max-width:720px){.demo-steps{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.demo-step{align-items:center;gap:10px;padding:11px 12px;border-color:var(--line)}.demo-step .desc{display:none}.demo-step strong{font-size:15px}.demo-step .num{width:24px;height:24px;font-size:12px}.demo-stage{margin:0 -22px;padding:20px 16px 18px;border-radius:0}.support .test-note{padding:14px 16px}.wgal-strip{margin:22px -22px 0;padding:4px 22px 18px;scroll-padding:0 22px}.wgal-list{gap:18px}.wcard{width:min(288px,calc(100vw - 92px))}.wcard figcaption span{font-size:14px}}
+    @media(max-width:380px){.demo-stage{margin:0 -18px;padding:18px 12px 16px}.demo-step{padding:10px}.wgal-strip{margin:22px -18px 0;padding:4px 18px 18px;scroll-padding:0 18px}}
   </style>
 </head>
 <body>
@@ -243,13 +306,30 @@
         <p class="demo-foot">여기서 적은 내용은 저장되거나 어디로 보내지지 않습니다. 글자 크기와 간격은 실제 앱과 조금 다를 수 있습니다. <button type="button" class="demo-reset" id="demo-reset">처음 상태로</button></p>
       </div>
     </section>
+    <section id="widgets" class="wgal" aria-labelledby="wgal-title">
+      <p class="eyebrow">위젯 예시</p>
+      <h2 id="wgal-title">홈 화면에서는 이렇게 보여요.</h2>
+      <p class="wgal-lead">앱의 설정에서 ‘홈 화면에 위젯 추가’를 누르거나, 홈 화면 빈 곳을 길게 눌러 ‘위젯’에서 폴더메모를 고르면 놓을 수 있어요.</p>
+      <div class="wgal-strip" tabindex="0" role="region" aria-label="위젯 예시 4장. 옆으로 넘겨 볼 수 있습니다.">
+        <ul class="wgal-list">
+          <li class="wcard"><figure><div class="screen shot lt wp-sea" data-view="home" data-shot="list" role="img" aria-label="폴더메모 위젯을 놓은 홈 화면. 남은 할 일 5개. 장보기 폴더가 펼쳐져 과일, 우유 2개, 달걀 한 판이 보이고 미분류·업무·생활 폴더는 접혀 있습니다."></div><figcaption><strong>장보기 목록 펼쳐 두기</strong><span>장보기 폴더를 펼쳐 두면 앱을 열지 않아도 살 것이 보여요. 산 것은 앞의 동그라미를 눌러 완료로 옮겨요.</span></figcaption></figure></li>
+          <li class="wcard"><figure><div class="screen shot lt wp-sky sheet-open" data-view="home" data-shot="write" role="img" aria-label="위젯에서 업무 폴더의 ＋를 눌러 홈 화면 위에 뜬 새 항목 입력 창. 종류는 할 일, 폴더는 업무이고 ‘내일 10시 거래처 통화, 견적서 수정본도 같이 보내기’를 적은 상태입니다."></div><figcaption><strong>＋로 바로 적기</strong><span>폴더 오른쪽 ＋를 누르면 홈 화면 위에 입력 창이 떠요. 그 폴더가 미리 골라져 있어 적고 ‘저장’만 누르면 돼요.</span></figcaption></figure></li>
+          <li class="wcard"><figure><div class="screen shot lt wp-dusk" data-view="home" data-shot="small" role="img" aria-label="홈 화면 왼쪽에 좁게 줄여 놓은 폴더메모 위젯과 오른쪽 앱 아이콘. 위젯 머리띠에는 폴더메모 글자만 있고, 오늘 폴더가 펼쳐져 약 챙겨 먹기, 택배 반품, 운동 30분이 보입니다."></div><figcaption><strong>작게 줄여 놓기</strong><span>위젯을 길게 누르면 크기를 바꿀 수 있어요. 폭을 좁히면 로고와 숫자를 빼고 폴더와 항목만 간단히 보여 줘요.</span></figcaption></figure></li>
+          <li class="wcard"><figure><div class="screen shot wp-night" data-view="home" data-shot="dark" role="img" aria-label="어두운 테마의 폴더메모 위젯. 남은 할 일 2개. 업무 폴더가 펼쳐져 고정한 회의 메모와 할 일 두 개가 보입니다."></div><figcaption><strong>어두운 화면</strong><span>설정의 ‘테마’에서 ‘어둡게’를 고르면 앱과 위젯이 함께 어두워져요. ‘휴대폰 설정’을 고르면 휴대폰 화면 모드를 따라가요.</span></figcaption></figure></li>
+        </ul>
+      </div>
+      <div class="wgal-foot">
+        <p class="wgal-note">실제 위젯을 본떠 그린 예시입니다. 크기와 글자 모양은 휴대폰마다 조금 다를 수 있습니다.<noscript> 예시 그림을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript></p>
+        <div class="wgal-nav" hidden><button type="button" class="wgal-btn" data-dir="-1" aria-label="이전 예시"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z"/></svg></button><button type="button" class="wgal-btn" data-dir="1" aria-label="다음 예시"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z"/></svg></button></div>
+      </div>
+    </section>
     <section class="backup" aria-labelledby="backup-title"><h2 id="backup-title">백업도, 내가 고른 계정으로.</h2><p>Google Drive 백업은 선택 기능입니다. 본인의 Google 계정으로 연결하고 권한을 승인하면, 폴더메모 전용 숨은 공간에 기록의 사본을 저장합니다.</p><p>다른 사람이나 다른 기기와 기록을 자동으로 합치는 동기화 기능은 제공하지 않습니다. 복원할 때는 백업 날짜와 내용을 먼저 확인하세요.</p><a href="privacy.html">저장되는 정보와 삭제 방법 보기</a></section>
     <section id="test" class="support" aria-labelledby="test-title">
       <h2 id="test-title">비공개 테스트 참여하기</h2>
       <p>폴더메모는 Google Play 정식 출시 전 비공개 테스트 중입니다. Android 12 이상 휴대폰과, Google Play 국가가 대한민국인 Google 계정이 있으면 참여할 수 있습니다. 아이폰은 참여할 수 없습니다.</p>
       <ol class="test-steps">
-        <li><strong>Gmail 주소를 보내 주세요.</strong> 휴대폰 Play 스토어 앱 오른쪽 위의 프로필을 누르면 보이는 주소입니다. 폴더메모를 소개받은 카카오톡 대화방에 보내 주시거나, <a href="mailto:simh2nc2@gmail.com?subject=폴더메모%20테스터%20등록%20요청">메일로 보내 주세요</a>.</li>
-        <li><strong>‘등록했어요’ 안내를 받은 뒤 참여 페이지를 여세요.</strong> 주소를 등록해도 Google에서 따로 알림 메일이 가지 않습니다. 안내를 받으면 휴대폰에서 <a href="https://play.google.com/apps/testing/com.simgilhu.foldermemo">테스트 참여 페이지</a>를 열어 주세요.</li>
+        <li><strong>Gmail 주소를 카카오톡으로 보내 주세요.</strong> 휴대폰 Play 스토어 앱 오른쪽 위의 프로필을 누르면 보이는 주소입니다. 메일로 보내지 말고, 폴더메모를 소개받은 카카오톡 대화방에 보내 주세요.</li>
+        <li><strong>‘등록했어요’ 안내를 받은 뒤 참여 페이지를 여세요.</strong> 주소를 등록해도 Google에서 따로 알림 메일이 가지 않습니다. 카카오톡으로 안내를 받으면 휴대폰에서 <a href="https://play.google.com/apps/testing/com.simgilhu.foldermemo">테스트 참여 페이지</a>를 열어 주세요.</li>
         <li><strong>‘테스터 되기’(Become a tester)를 꼭 누르세요.</strong> 페이지가 영어로 보일 수 있습니다. 주소 등록만으로는 참여로 세지 않고, 이 버튼을 직접 눌러야 테스터가 됩니다. ‘You are a tester’가 보이면 성공입니다.</li>
         <li><strong>Play 스토어에서 설치하세요.</strong> 휴대폰에서 <a href="https://play.google.com/store/apps/details?id=com.simgilhu.foldermemo">Play 스토어의 폴더메모</a>를 열어 ‘설치’를 누르세요. 3단계를 마친 계정에만 열리며, 안 보이면 몇 분 뒤 다시 열어 주세요.</li>
       </ol>
@@ -270,7 +350,7 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const wait = ms => (reduce.matches ? 0 : ms);
 
-    // 아이콘은 앱의 res/drawable/ic_*.xml 경로를 그대로 쓴다. 상태 표시줄·독 아이콘만 이 페이지에서 그렸다.
+    // 아이콘은 앱의 res/drawable/ic_*.xml 경로를 그대로 쓴다. 상태 표시줄·독·홈 화면 앱 아이콘(wifi~music)만 이 페이지에서 그렸다.
     const P = {
       add: 'M19,13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
       circle: 'M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.42,0 -8,-3.58 -8,-8s3.58,-8 8,-8 8,3.58 8,8 -3.58,8 -8,8z',
@@ -289,7 +369,12 @@
       batt: 'M9,2h6v2h2c0.55,0 1,0.45 1,1v16c0,0.55 -0.45,1 -1,1H7c-0.55,0 -1,-0.45 -1,-1V5c0,-0.55 0.45,-1 1,-1h2V2z',
       phone: 'M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z',
       chat: 'M20,2H4c-1.1,0 -2,0.9 -2,2v18l4,-4h14c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2z',
-      cal: 'M19,4h-1V2h-2v2H8V2H6v2H5c-1.11,0 -1.99,0.9 -1.99,2L3,20c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM19,20H5V9h14v11z'
+      cal: 'M19,4h-1V2h-2v2H8V2H6v2H5c-1.11,0 -1.99,0.9 -1.99,2L3,20c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM19,20H5V9h14v11z',
+      clock: 'M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM12,20c-4.42,0 -8,-3.58 -8,-8s3.58,-8 8,-8 8,3.58 8,8 -3.58,8 -8,8zM12.5,7H11v6l5.25,3.15 0.75,-1.23 -4.5,-2.67z',
+      image: 'M21,19V5c0,-1.1 -0.9,-2 -2,-2H5c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2zM8.5,13.5l2.5,3.01L14.5,12l4.5,6H5l3.5,-4.5z',
+      mail: 'M20,4H4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM20,8l-8,5 -8,-5V6l8,5 8,-5v2z',
+      music: 'M12,3v10.55c-0.59,-0.34 -1.27,-0.55 -2,-0.55 -2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4V7h4V3h-6z',
+      open: 'M19,19H5V5h7V3H5c-1.11,0 -2,0.9 -2,2v14c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2v-7h-2v7zM14,3v2h3.59l-9.83,9.83 1.41,1.41L19,6.41V10h2V3h-7z'
     };
     const ic = (n, c) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"${c ? ` class="${c}"` : ''}><path d="${P[n]}"/></svg>`;
     const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ol"><path d="M3,10L12,3L21,10L21,21L15,21L15,14L9,14L9,21L3,21Z"/></svg>';
@@ -725,6 +810,82 @@
     }
     stepBtns.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
     if (resetBtn) resetBtn.addEventListener('click', () => { closeMenu(false); closeSheet(false, false); hideSnack(); S = fresh(); setStep(ui.step); });
+
+    // 위젯 예시(정지 화면 4장). 체험 화면과 같은 부품을 쓰되 누를 것은 넣지 않는다.
+    // 위젯 줄 순서와 문구는 widget/WidgetRows.kt·WidgetRenderer.kt 와 같다: 폴더 머리글 → 펼친 폴더의 항목 → 「이 폴더 정리」 → 맨 아래 「폴더메모 열기」.
+    // 좁은 위젯(폭 180dp 미만)은 로고·「남은 할 일」·숫자 배지·폴더 항목 수를 숨긴다. 어두운 색은 AppPalette 의 dark 값이다.
+    const DARK = {slate: ['#A8C5E5', '#283E50', '#232B33'], blue: ['#8FC4FF', '#1E3A61', '#1D2838'], purple: ['#CDB0FF', '#3D2C59', '#2A2535']};
+    COLORS.coral = ['#AD4823', '#FFD8C5', '#FFF3ED'];
+    const tone = (pal, c) => `--accent:${pal[c][0]};--cont:${pal[c][1]};--body:${pal[c][2]}`;
+    const sItem = it => {
+      const [t, sub] = it.t.split('\n');
+      return `<div class="it"><span class="lead${it.task ? ' chk' : ''}">${ic(it.task ? 'circle' : 'notes')}</span><span class="body"><span class="tt">${t}</span>${sub ? `<span class="sub">${sub}</span>` : ''}</span>${it.pin ? `<span class="pin">${ic('pin')}</span>` : ''}</div>`;
+    };
+    const sFolder = (f, pal, narrow) => {
+      const open = !!f.items;
+      return `<div class="fd w${open ? '' : ' closed'}" style="${tone(pal, f.c)}"><div class="fh"><span class="wtog"><span class="ib chev">${ic('expand')}</span><span class="fname">${f.n}</span></span>` +
+        (narrow ? '' : `<span class="fcount">${open ? f.items.length : f.count}</span>`) + `<span class="ib fadd">${ic('add')}</span></div>` +
+        (open ? `<div class="fb">${f.items.map(sItem).join('')}<span class="wfoot"><span>이 폴더 정리</span>${ic('chevr')}</span></div>` : '') + '</div>';
+    };
+    const sWidget = w => {
+      const tasks = w.folders.reduce((n, f) => n + (f.items ? f.items.filter(i => i.task).length : f.tasks || 0), 0);
+      const head = w.narrow ? '<div class="wg-h"><span class="t">폴더메모</span></div>'
+        : `<div class="wg-h"><img src="assets/logo-mark-76.png" alt="" width="24" height="24"><span class="t">폴더메모</span><span class="m">남은 할 일</span><span class="b">${tasks}</span></div>`;
+      return `<div class="wg${w.dark ? ' dk' : ''}${w.narrow ? ' cmp' : ''}" style="bottom:calc(var(--dp)*${w.bottom})">${head}<div class="wg-b">` +
+        `${w.folders.map(f => sFolder(f, w.dark ? DARK : COLORS, w.narrow)).join('')}<span class="wend">폴더메모 열기${ic('open')}</span></div></div>`;
+    };
+    const INBOX = {n: '미분류', c: 'slate', count: 0};
+    const SHOTS = {
+      list: {time: '6:20', w: {bottom: 108, folders: [INBOX,
+        {n: '장보기', c: 'teal', items: [{t: '과일\n사과 아니면 귤, 싼 것으로', task: 1}, {t: '우유 2개', task: 1}, {t: '달걀 한 판', task: 1}]},
+        {n: '업무', c: 'blue', count: 2, tasks: 1}, {n: '생활', c: 'green', count: 1, tasks: 1}]}},
+      write: {time: '9:05', sheet: true, w: {bottom: 108, folders: [INBOX,
+        {n: '업무', c: 'blue', count: 2, tasks: 1}, {n: '장보기', c: 'teal', count: 3, tasks: 3}, {n: '생활', c: 'green', count: 1, tasks: 1}]}},
+      small: {time: '12:30', apps: [['clock', '시계'], ['image', '사진'], ['mail', '메일'], ['music', '음악']], w: {narrow: true, bottom: 114, folders: [INBOX,
+        {n: '오늘', c: 'coral', items: [{t: '약 챙겨 먹기', task: 1}, {t: '택배 반품', task: 1}, {t: '운동 30분', task: 1}]},
+        {n: '장보기', c: 'teal', count: 3, tasks: 3}]}},
+      dark: {time: '10:40', w: {dark: true, bottom: 114, folders: [INBOX,
+        {n: '업무', c: 'blue', items: [{t: '회의 메모\n금요일 회의 전에 팀장님께 먼저 공유', pin: 1}, {t: '거래처 견적서 회신', task: 1}, {t: '출장비 정산', task: 1}]},
+        {n: '아이디어', c: 'purple', count: 2, tasks: 0}]}}
+    };
+    const SHEET = '<div class="scrim"></div><div class="sheet">' +
+      `<div class="sh-h"><span class="t">새 항목</span><span class="ib">${ic('close')}</span></div>` +
+      `<div class="sh-row"><div class="seg"><span>메모</span><span class="on">할 일</span></div><span class="fpick" style="${tone(COLORS, 'blue')}"><span class="dot"></span><span class="nm">업무</span>${ic('expand')}</span></div>` +
+      `<div class="ta">내일 10시 거래처 통화<br>견적서 수정본도 같이 보내기<i class="caret"></i></div><p class="hint">${HINTS.base}</p>` +
+      '<div class="acts"><span class="btn o">저장 후 계속</span><span class="btn f">저장</span></div></div>';
+    const DOCK = `<div class="dock">${['phone', 'chat', 'cal', 'settings'].map(n => `<i>${ic(n)}</i>`).join('')}</div>`;
+    document.querySelectorAll('.shot[data-shot]').forEach(el => {
+      const s = SHOTS[el.dataset.shot];
+      if (!s) return;
+      const apps = s.apps ? `<div class="apps">${s.apps.map(([n, l]) => `<span class="app"><i>${ic(n)}</i>${l}</span>`).join('')}</div>` : '';
+      el.innerHTML = `<div class="sb"><span>${s.time}</span><span class="sbi">${ic('wifi')}${ic('batt')}</span></div>` +
+        `<div class="v-home">${sWidget(s.w)}${apps}${DOCK}</div>${s.sheet ? SHEET : ''}<div class="gbar"></div>`;
+    });
+
+    // 예시 넘기기 단추. 끝에 닿아도 단추를 끄지 않고(aria-disabled) 키보드 초점을 그 자리에 둔다.
+    const strip = document.querySelector('.wgal-strip');
+    const gnav = document.querySelector('.wgal-nav');
+    if (strip && gnav) {
+      const [prev, next] = gnav.querySelectorAll('.wgal-btn');
+      const sync = () => {
+        const max = strip.scrollWidth - strip.clientWidth;
+        gnav.hidden = max <= 2;
+        prev.setAttribute('aria-disabled', String(strip.scrollLeft <= 2));
+        next.setAttribute('aria-disabled', String(strip.scrollLeft >= max - 2));
+      };
+      gnav.addEventListener('click', ev => {
+        const b = ev.target.closest('.wgal-btn');
+        const card = strip.querySelector('.wcard');
+        if (!b || !card || b.getAttribute('aria-disabled') === 'true') return;
+        const gap = parseFloat(getComputedStyle(card.parentElement).columnGap) || 0;
+        strip.scrollBy({left: (card.getBoundingClientRect().width + gap) * Number(b.dataset.dir), behavior: reduce.matches ? 'auto' : 'smooth'});
+        if (reduce.matches) sync();
+      });
+      strip.addEventListener('scroll', sync, {passive: true});
+      strip.addEventListener('scrollend', sync);
+      window.addEventListener('resize', sync);
+      sync();
+    }
 
     setStep(0);
   })();
